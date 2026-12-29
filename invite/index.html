@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>RideMate Friend Invite</title>
+    <style>
+      :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: light-dark(#faf9f6, #151515); color: light-dark(#202020, #fafafa); }
+      main { max-width: 360px; padding: 32px 24px; text-align: center; }
+      h1 { font-size: 30px; letter-spacing: -1px; }
+      p { line-height: 1.6; }
+      a { display: block; padding: 16px; margin: 12px 0; border-radius: 16px; font-weight: 600; text-decoration: none; color: inherit; }
+      #open { background: #ff6b00; color: #fff; }
+      #status { opacity: .7; font-size: 14px; }
+      a[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>RIDEMATE</p>
+      <h1>Your next ride starts with friends.</h1>
+      <p>Open this invite in RideMate to connect with your friend.</p>
+      <a id="open" hidden>Open in RideMate</a>
+      <a href="https://apps.apple.com/app/id6809371555" rel="noreferrer">Get RideMate</a>
+      <p id="status">After installing RideMate, return to this link and tap Open in RideMate.</p>
+    </main>
+    <script>
+      const query = new URLSearchParams(window.location.search);
+      const code = (query.get('code') || '').toUpperCase();
+      const token = query.get('token');
+      const open = document.getElementById('open');
+      const status = document.getElementById('status');
+      if (/^[A-Z0-9]{6}$/.test(code) && (!token || (token.length <= 4096 && !/[\u0000-\u001f\u007f]/.test(token)))) {
+        const params = new URLSearchParams({ code });
+        if (token) params.set('token', token);
+        const message = query.get('message');
+        if (message) params.set('message', message.slice(0, 160));
+        open.href = 'ridemate://invite?' + params.toString();
+        open.hidden = false;
+      } else {
+        status.textContent = 'This invite link is incomplete. Ask your friend to share a new link.';
+      }
+    </script>
+  </body>
+</html>
